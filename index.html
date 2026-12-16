@@ -59,12 +59,14 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .wrap{ max-width:var(--max); margin:0 auto; padding:0 var(--gut); }
 .mark{ display:block; fill:currentColor; }
 .en{ font-family:var(--en); }
-.label{ font-family:var(--en); font-weight:500; font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:var(--mute); }
 .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border:1px solid var(--ink); border-radius:var(--r); font-size:.95rem; font-weight:600; color:var(--ink); background:transparent; white-space:nowrap; transition:background .2s, color .2s; }
 .btn.solid{ background:var(--ink); color:var(--paper); }
 @media (hover:hover){ .btn:hover{ background:var(--ink); color:var(--paper); } .btn.solid:hover{ background:var(--body); border-color:var(--body); } }
 .btns{ display:flex; flex-wrap:wrap; gap:10px; }
-.sh{ margin-top:14px; font-size:clamp(2rem,4.4vw,3.4rem); font-weight:700; line-height:1.2; letter-spacing:-.01em; color:var(--ink); }
+.sh{ color:var(--ink); }
+.sh .en-t{ display:block; font-family:var(--en); font-weight:500; font-size:clamp(2.3rem,5vw,4rem); line-height:1.05; letter-spacing:-.025em; overflow-wrap:normal; }
+.sh .ko-t{ display:block; margin-top:10px; font-size:1rem; font-weight:600; color:var(--mute); }
+.use .sh .ko-t{ color:var(--dark-sub); }
 
 /* 헤더 */
 .site-head{ position:sticky; top:0; z-index:50; background:var(--paper); border-bottom:1px solid var(--line); }
@@ -107,7 +109,6 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 /* 용도 — 먹 띠 */
 .use{ position:relative; overflow:hidden; padding:clamp(88px,11vw,150px) 0; background:var(--ink); color:var(--dark-sub); --focus:#FFFFFF; }
 .use :focus-visible{ outline-color:#FFFFFF; }
-.use .label{ color:var(--dark-sub); }
 .use .sh{ color:#FFFFFF; }
 .use .bird{ position:absolute; right:-4%; top:clamp(40px,6vw,90px); width:clamp(220px,34vw,520px); height:auto; color:#FFFFFF; opacity:.07; pointer-events:none; }
 .use .wrap{ position:relative; }
@@ -263,8 +264,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
     <div class="wrap">
       <div class="head reveal">
         <div>
-          <p class="label" lang="en">Gift</p>
-          <h2 class="sh" id="gift-h">수제 답례품</h2>
+          <h2 class="sh" id="gift-h"><span class="en-t" lang="en">Handmade Gifts</span><span class="ko-t">수제 답례품</span></h2>
         </div>
         <p>찹쌀떡, 바람떡, 고운단자 등 수제 답례품을 정성스럽게 제작하며, 구성 및 패키지 맞춤 제작이 <span class="nw">가능합니다.</span></p>
       </div>
@@ -282,8 +282,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
     <svg class="bird" viewBox="0 0 554 395" aria-hidden="true" focusable="false"><use href="#bird"/></svg>
     <div class="wrap">
       <div class="reveal">
-        <p class="label" lang="en">For every occasion</p>
-        <h2 class="sh" id="use-h">용도</h2>
+        <h2 class="sh" id="use-h"><span class="en-t" lang="en">For Every Occasion</span><span class="ko-t">용도</span></h2>
       </div>
       <ul class="reveal">
         <li>상견례 선물 • 첫인사 선물</li>
@@ -300,8 +299,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
       <div class="grid">
         <figure class="ph reveal"><img src="an-bojagi.webp" alt="민트색 · 흰 보자기로 싼 답례품 상자" width="900" height="1125" loading="lazy" decoding="async" /></figure>
         <div class="reveal">
-          <p class="label" lang="en">Reservation</p>
-          <h2 class="sh" id="reserve-h">예약</h2>
+          <h2 class="sh" id="reserve-h"><span class="en-t" lang="en">Reservation</span><span class="ko-t">예약</span></h2>
           <p class="big">100% 예약제 입니다.</p>
           <ul class="lines">
             <li>원하시는 날짜에 맞춰 준비하실 수 있도록 대략적인 일정과 수량 미리 말씀주시면 빠른 상담 <span class="nw">도와드리겠습니다.</span></li>
@@ -320,8 +318,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   <section class="visit" id="visit" aria-labelledby="visit-h">
     <div class="wrap">
       <div class="reveal">
-        <p class="label" lang="en">Visit</p>
-        <h2 class="sh" id="visit-h">오시는 길</h2>
+        <h2 class="sh" id="visit-h"><span class="en-t" lang="en">Visit</span><span class="ko-t">오시는 길</span></h2>
       </div>
       <div class="grid">
         <div class="reveal">

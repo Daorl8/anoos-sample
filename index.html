@@ -102,19 +102,42 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .gift{ padding:clamp(88px,11vw,150px) 0; }
 .gift .head{ display:grid; grid-template-columns:minmax(0,1fr); gap:18px; }
 .gift .head p:not([class]){ max-width:36em; font-size:1.05rem; color:var(--body); }
-.gal{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1.2vw,16px); margin-top:clamp(36px,5vw,64px); }
-.gal img{ width:100%; height:100%; aspect-ratio:1/1; object-fit:cover; border-radius:var(--r); }
-.gal .big{ grid-column:1 / -1; }
+/* 1 · 2구 · 3구 상자 칸 — 먹 테두리 · 칸 사이 먹선(실제 상자 칸 구조) */
+.boxes{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(24px,3vw,40px); margin-top:clamp(36px,5vw,64px); }
+.tray .cells{ display:grid; gap:6px; padding:6px; background:var(--ink); border-radius:var(--r); }
+.tray.t2 .cells{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.tray .cells img{ width:100%; aspect-ratio:1/1; object-fit:cover; }
+.tray.t3 .cells img{ aspect-ratio:1100/418; }
+.tray figcaption{ display:flex; align-items:baseline; gap:2px; margin-top:12px; font-size:1.1rem; font-weight:700; color:var(--ink); }
+.tray figcaption .n{ font-family:var(--en); font-weight:500; font-size:2.4rem; line-height:1; margin-right:2px; }
+.strip{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1.2vw,16px); margin-top:clamp(24px,3vw,40px); }
+.strip img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:var(--r); }
+
+/* 2 · 제비 비행 — 점선 자취가 왼쪽부터 그려지고 제비가 끝으로 날아감(.reveal .is-in) */
+.flight{ position:relative; height:clamp(56px,7vw,90px); margin-bottom:clamp(14px,2vw,24px); color:var(--line2); }
+.flight .trail{ position:absolute; left:0; bottom:0; width:calc(100% - clamp(40px,5vw,64px)); height:100%; clip-path:inset(0 0 0 0); transition:clip-path 1.8s cubic-bezier(.4,0,.2,1) .1s; }
+.flight .fbird{ position:absolute; right:0; top:0; width:clamp(48px,6vw,76px); height:auto; fill:var(--ink); transform:none; transition:transform 1.8s cubic-bezier(.4,0,.2,1) .1s, opacity .6s ease .1s; }
+.js .flight.reveal{ opacity:1; transform:none; }
+.js .flight:not(.is-in) .trail{ clip-path:inset(0 100% 0 0); }
+.js .flight:not(.is-in) .fbird{ transform:translate(calc(-1 * min(70vw, 900px)), 70%) rotate(8deg); opacity:0; }
+.f-res{ max-width:460px; }
+
+/* 3 · 흐르는 글자 띠 — setInterval 구동(R-53 · 한 바퀴 = 첫 복제 offsetLeft − 첫 칸) */
+.marq{ position:relative; overflow:hidden; margin-bottom:clamp(40px,5vw,72px); padding:clamp(10px,1.4vw,18px) 0; border-top:1px solid rgba(255,255,255,.22); border-bottom:1px solid rgba(255,255,255,.22); }
+.marq .track{ display:flex; align-items:center; width:max-content; will-change:transform; }
+.marq .m{ flex:none; padding:0 clamp(18px,2.4vw,36px); font-family:var(--en); font-weight:500; font-size:clamp(2.6rem,7vw,6rem); line-height:1.1; letter-spacing:-.02em; white-space:nowrap; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.75); }
+.marq .mb{ flex:none; width:clamp(40px,5vw,70px); height:auto; fill:#FFFFFF; }
+.vh{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 
 /* 용도 — 먹 띠 */
-.use{ position:relative; overflow:hidden; padding:clamp(88px,11vw,150px) 0; background:var(--ink); color:var(--dark-sub); --focus:#FFFFFF; }
+.use{ position:relative; overflow:hidden; padding:clamp(56px,7vw,96px) 0 clamp(88px,11vw,150px); background:var(--ink); color:var(--dark-sub); --focus:#FFFFFF; }
 .use :focus-visible{ outline-color:#FFFFFF; }
 .use .sh{ color:#FFFFFF; }
 .use .bird{ position:absolute; right:-4%; top:clamp(40px,6vw,90px); width:clamp(220px,34vw,520px); height:auto; color:#FFFFFF; opacity:.07; pointer-events:none; }
 .use .wrap{ position:relative; }
 .use ul{ margin-top:clamp(32px,4vw,52px); border-top:1px solid rgba(255,255,255,.22); }
 .use li{ display:flex; flex-wrap:wrap; gap:4px 18px; align-items:baseline; padding:clamp(16px,2vw,24px) 0; border-bottom:1px solid rgba(255,255,255,.22); font-size:clamp(1.3rem,3vw,2.3rem); font-weight:600; line-height:1.3; color:#FFFFFF; }
-.use p:not([class]){ margin-top:clamp(28px,3.4vw,40px); max-width:44em; font-size:1.02rem; color:var(--dark-sub); }
+.use .wrap > p{ margin-top:clamp(28px,3.4vw,40px); max-width:44em; font-size:1.02rem; color:var(--dark-sub); }
 
 /* 예약 */
 .reserve{ padding:clamp(88px,11vw,150px) 0; background:var(--paper); }
@@ -154,9 +177,8 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .quick a + a{ border-left:1px solid var(--line2); }
 .quick a.main{ background:var(--ink); color:var(--paper); --focus:#FFFFFF; }
 
-@media (min-width:600px){
-  .gal{ grid-template-columns:repeat(4,minmax(0,1fr)); }
-  .gal .big{ grid-column:span 2; grid-row:span 2; }
+@media (min-width:900px){
+  .boxes{ grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:start; }
 }
 @media (min-width:900px){
   .quick{ display:none; }
@@ -262,17 +284,26 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 
   <section class="gift" id="gift" aria-labelledby="gift-h">
     <div class="wrap">
+      <div class="flight f-gift reveal" aria-hidden="true"><svg class="trail" viewBox="0 0 600 120" preserveAspectRatio="none"><path d="M2 112 C 180 108, 360 80, 560 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><svg class="fbird" viewBox="0 0 554 395" focusable="false"><use href="#bird"/></svg></div>
       <div class="head reveal">
         <div>
           <h2 class="sh" id="gift-h"><span class="en-t" lang="en">Handmade Gifts</span><span class="ko-t">수제 답례품</span></h2>
         </div>
         <p>찹쌀떡, 바람떡, 고운단자 등 수제 답례품을 정성스럽게 제작하며, 구성 및 패키지 맞춤 제작이 <span class="nw">가능합니다.</span></p>
       </div>
-      <div class="gal reveal">
-        <img class="big" src="an-berry.webp" alt="딸기와 초콜릿을 올린 찹쌀떡이 담긴 투명 용기들" width="800" height="800" loading="lazy" decoding="async" />
+      <div class="boxes reveal">
+        <figure class="tray t2">
+          <div class="cells"><img src="an-berry.webp" alt="딸기 찹쌀떡과 초코 찹쌀떡이 두 칸에 담긴 용기들" width="800" height="800" loading="lazy" decoding="async" /><img src="an-grape.webp" alt="청포도 떡과 식용꽃 떡이 두 칸에 담긴 용기들" width="800" height="800" loading="lazy" decoding="async" /></div>
+          <figcaption><span class="n" lang="en">2</span>구 답례품</figcaption>
+        </figure>
+        <figure class="tray t3">
+          <div class="cells"><img src="an-3gu.webp" alt="흑임자 · 황치즈 · 초코 찹쌀떡이 세 칸에 담긴 상자" width="1100" height="418" loading="lazy" decoding="async" /></div>
+          <figcaption><span class="n" lang="en">3</span>구 답례품</figcaption>
+        </figure>
+      </div>
+      <div class="strip reveal">
         <img src="an-pastel.webp" alt="파스텔 색 꽃잎 장식 떡이 담긴 둥근 함" width="800" height="800" loading="lazy" decoding="async" />
         <img src="an-yakgwa.webp" alt="여러 무늬의 다식이 줄지어 담긴 나무 상자" width="800" height="800" loading="lazy" decoding="async" />
-        <img src="an-grape.webp" alt="청포도와 식용꽃을 올린 떡이 담긴 용기들" width="800" height="800" loading="lazy" decoding="async" />
         <img src="an-white.webp" alt="꽃 모양으로 찍은 흰 · 분홍 · 연두 떡" width="800" height="800" loading="lazy" decoding="async" />
       </div>
     </div>
@@ -280,6 +311,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 
   <section class="use" id="use" aria-labelledby="use-h">
     <svg class="bird" viewBox="0 0 554 395" aria-hidden="true" focusable="false"><use href="#bird"/></svg>
+    <div class="marq" aria-hidden="true"><div class="track"><span class="m">Korean sweets, reimagined</span><svg class="mb" viewBox="0 0 554 395" focusable="false"><use href="#bird"/></svg></div></div>
     <div class="wrap">
       <div class="reveal">
         <h2 class="sh" id="use-h"><span class="en-t" lang="en">For Every Occasion</span><span class="ko-t">용도</span></h2>
@@ -299,6 +331,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
       <div class="grid">
         <figure class="ph reveal"><img src="an-bojagi.webp" alt="민트색 · 흰 보자기로 싼 답례품 상자" width="900" height="1125" loading="lazy" decoding="async" /></figure>
         <div class="reveal">
+          <div class="flight f-res reveal" aria-hidden="true"><svg class="trail" viewBox="0 0 600 120" preserveAspectRatio="none"><path d="M2 112 C 180 108, 360 80, 560 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><svg class="fbird" viewBox="0 0 554 395" focusable="false"><use href="#bird"/></svg></div>
           <h2 class="sh" id="reserve-h"><span class="en-t" lang="en">Reservation</span><span class="ko-t">예약</span></h2>
           <p class="big">100% 예약제 입니다.</p>
           <ul class="lines">
@@ -371,6 +404,17 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   var fix=setInterval(function(){ var left=0; items.forEach(function(el){ if(!el.classList.contains('is-in')){ if(el.getBoundingClientRect().top < window.innerHeight){ show(el); } else { left++; } } }); if(!left){ clearInterval(fix); } }, 700); /* rAF가 멈춰도 지나친 요소 보정 · 다 켜지면 멈춤 */
   var tk=false;
   window.addEventListener('scroll',function(){ if(tk) return; tk=true; requestAnimationFrame(function(){ tk=false; items.forEach(function(el){ if(!el.classList.contains('is-in') && el.getBoundingClientRect().top < window.innerHeight){ show(el); } }); }); },{passive:true});
+  /* 흐르는 띠: 칸을 띠 폭 + 한 바퀴만큼 복제 · setInterval로 이동 */
+  var tr=document.querySelector('.marq .track');
+  if(tr){
+    var unit=[].slice.call(tr.children), box=tr.parentNode;
+    var cloneSet=function(){ unit.forEach(function(n){ var c=n.cloneNode(true); c.setAttribute('data-clone',''); tr.appendChild(c); }); };
+    cloneSet();
+    var period=function(){ var c=tr.querySelector('[data-clone]'); return c ? c.offsetLeft-unit[0].offsetLeft : 0; };
+    var fill=function(){ var p=period(); var guard=0; while(p>0 && tr.scrollWidth < box.clientWidth+p+16 && guard<20){ cloneSet(); guard++; } };
+    fill(); window.addEventListener('resize',fill);
+    var x=0; setInterval(function(){ var p=period(); if(!p) return; x-=0.6; if(-x>=p){ x+=p; } tr.style.transform='translateX('+x+'px)'; }, 16);
+  }
   var hero=document.querySelector('.hero'); setTimeout(function(){ if(hero){ hero.classList.add('on'); } }, 150);
 
   var HEAD_SEL='.site-head';

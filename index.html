@@ -122,15 +122,9 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .js .flight:not(.is-in) .fbird{ transform:translate(calc(-1 * min(70vw, 900px)), 70%) rotate(8deg); opacity:0; }
 .f-res{ max-width:460px; }
 
-/* 3 · 흐르는 글자 띠 — setInterval 구동(R-53 · 한 바퀴 = 첫 복제 offsetLeft − 첫 칸) */
-.marq{ position:relative; overflow:hidden; margin-bottom:clamp(40px,5vw,72px); padding:clamp(10px,1.4vw,18px) 0; border-top:1px solid rgba(255,255,255,.22); border-bottom:1px solid rgba(255,255,255,.22); }
-.marq .track{ display:flex; align-items:center; width:max-content; will-change:transform; }
-.marq .m{ flex:none; padding:0 clamp(18px,2.4vw,36px); font-family:var(--en); font-weight:500; font-size:clamp(2.6rem,7vw,6rem); line-height:1.1; letter-spacing:-.02em; white-space:nowrap; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.75); }
-.marq .mb{ flex:none; width:clamp(40px,5vw,70px); height:auto; fill:#FFFFFF; }
-.vh{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 
 /* 용도 — 먹 띠 */
-.use{ position:relative; overflow:hidden; padding:clamp(56px,7vw,96px) 0 clamp(88px,11vw,150px); background:var(--ink); color:var(--dark-sub); --focus:#FFFFFF; }
+.use{ position:relative; overflow:hidden; padding:clamp(88px,11vw,150px) 0; background:var(--ink); color:var(--dark-sub); --focus:#FFFFFF; }
 .use :focus-visible{ outline-color:#FFFFFF; }
 .use .sh{ color:#FFFFFF; }
 .use .bird{ position:absolute; right:-4%; top:clamp(40px,6vw,90px); width:clamp(220px,34vw,520px); height:auto; color:#FFFFFF; opacity:.07; pointer-events:none; }
@@ -311,7 +305,6 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 
   <section class="use" id="use" aria-labelledby="use-h">
     <svg class="bird" viewBox="0 0 554 395" aria-hidden="true" focusable="false"><use href="#bird"/></svg>
-    <div class="marq" aria-hidden="true"><div class="track"><span class="m">Korean sweets, reimagined</span><svg class="mb" viewBox="0 0 554 395" focusable="false"><use href="#bird"/></svg></div></div>
     <div class="wrap">
       <div class="reveal">
         <h2 class="sh" id="use-h"><span class="en-t" lang="en">For Every Occasion</span><span class="ko-t">용도</span></h2>
@@ -404,17 +397,6 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   var fix=setInterval(function(){ var left=0; items.forEach(function(el){ if(!el.classList.contains('is-in')){ if(el.getBoundingClientRect().top < window.innerHeight){ show(el); } else { left++; } } }); if(!left){ clearInterval(fix); } }, 700); /* rAF가 멈춰도 지나친 요소 보정 · 다 켜지면 멈춤 */
   var tk=false;
   window.addEventListener('scroll',function(){ if(tk) return; tk=true; requestAnimationFrame(function(){ tk=false; items.forEach(function(el){ if(!el.classList.contains('is-in') && el.getBoundingClientRect().top < window.innerHeight){ show(el); } }); }); },{passive:true});
-  /* 흐르는 띠: 칸을 띠 폭 + 한 바퀴만큼 복제 · setInterval로 이동 */
-  var tr=document.querySelector('.marq .track');
-  if(tr){
-    var unit=[].slice.call(tr.children), box=tr.parentNode;
-    var cloneSet=function(){ unit.forEach(function(n){ var c=n.cloneNode(true); c.setAttribute('data-clone',''); tr.appendChild(c); }); };
-    cloneSet();
-    var period=function(){ var c=tr.querySelector('[data-clone]'); return c ? c.offsetLeft-unit[0].offsetLeft : 0; };
-    var fill=function(){ var p=period(); var guard=0; while(p>0 && tr.scrollWidth < box.clientWidth+p+16 && guard<20){ cloneSet(); guard++; } };
-    fill(); window.addEventListener('resize',fill);
-    var x=0; setInterval(function(){ var p=period(); if(!p) return; x-=0.6; if(-x>=p){ x+=p; } tr.style.transform='translateX('+x+'px)'; }, 16);
-  }
   var hero=document.querySelector('.hero'); setTimeout(function(){ if(hero){ hero.classList.add('on'); } }, 150);
 
   var HEAD_SEL='.site-head';
